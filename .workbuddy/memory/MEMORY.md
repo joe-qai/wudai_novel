@@ -34,9 +34,10 @@ H18（035 东仓二百石 vs 兵粮两千七）、H19（021 三千步卒）；08
 4. 数字数禁用 `Get-Content -Raw`（GBK 虚高），用 `[System.IO.File]::ReadAllText`，剥末尾换行再数空行；≥2800 字符、blank=0。
 5. 用户拍板过的不要"优化"；正文改稿优先等行数替换，插段须重算索引。
 6. **每轮改动同步四处**：11 号执行记录、03 写作日志、`.workbuddy/memory/YYYY-MM-DD.md`、本 MEMORY.md；全量总账同步进 13 号。
+7. **本机 `github.com:443` DNS 被污染（解析到 20.247.166.64 不通）**；`Test-NetConnection github.com:443` 会假阴性/超时。可用 IP：`140.82.114.3`、`20.205.243.168`（api）、`20.205.243.160`（ssh.github.com）。git 已配 `http.proxy=127.0.0.1:51158`；该代理未启动时，临时起本地 CONNECT 隧道（`$env:TEMP\opencode\tunnel.ps1`，HttpTunnel→140.82.114.3:443，监听 51158）即可 `git push`。ssh 22 端口本身通，但本机无密钥。
 
 ## 索引
 `10 号`＝56 条诊断（P0 九条，已全部落地）；`11 号`＝§四 A—E 地理／§七—§11.6 执行／§11.7 22 行坐标／§11.8 全书坐标索引／§11.9 五项裁定＋AGENTS 漂移／§11.10 记忆同步／§11.11 A 批 081—083 扩写；`12 号`＝字数、21 章缺口、081—083 处方（§六已标完成）、§十 已拍板、§十二 下一章五点；**`13 号`＝全量总账（先读）**；`09 表`＝数字基准。
 
 ## git
-`main`，origin `https://github.com/joe-qai/wudai_novel.git`。基线 `795420e` → `4e99a41` → `b2a5a53` → `b9bb35d` → 第 13 轮（记忆同步＋推送）。`.workbuddy/memory/` 已纳入版本控制。
+`main`，origin `https://github.com/joe-qai/wudai_novel.git`。基线 `795420e` → `4e99a41` → `b2a5a53` → `b9bb35d` → `c9c62a1` → `f87b53b`（正文 081—083 扩写 A 批）。`.workbuddy/memory/` 已纳入版本控制。
