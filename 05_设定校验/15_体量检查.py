@@ -5,8 +5,13 @@
 口径：字数 = 纯正文非空白字符数（去章头标题行、去所有空白），与 verify_final.py 同口径。
 
 用法：
-    python3 05_设定校验/15_体量检查.py            # 检查 04_正文
+    python3 05_设定校验/15_体量检查.py            # 检查 04_正文（自动递归扫各卷目录）
     python3 05_设定校验/15_体量检查.py <正文目录>   # 检查别处（如 git archive 出来的基线副本）
+
+正文目录结构（2026-12-11 起）：04_正文/下按卷分目录——
+    卷一_寒石城/（001—030） 卷二_朔京风云/（031—110）
+    卷三_中原棋局/（111—220） 卷四_烬世新火/（221—340）
+本脚本递归扫描 `第*章_*.md`，与目录分卷无关。
 
 退出码：
     0 = 在容差内
@@ -53,9 +58,9 @@ def main():
         print("目录不存在：%s" % body_dir)
         return 2
 
-    files = sorted(glob.glob(os.path.join(body_dir, '*.md')))
+    files = sorted(glob.glob(os.path.join(body_dir, '**', '第*章_*.md'), recursive=True))
     if not files:
-        print("目录内无 .md：%s" % body_dir)
+        print("目录内无章节文件：%s" % body_dir)
         return 2
 
     rows = []
@@ -94,6 +99,18 @@ def main():
     print("折合          : %.2f 万字" % (total / 10000.0))
     print("均章长        : %d 字" % (total // n))
     print("最短 / 最长   : %d / %d 字" % (min(words), max(words)))
+    print("-" * 58)
+    # 分卷统计（按章号区间，与 04_正文 的卷目录对应）
+    VOLS = [(1, 30, '卷一 寒石城'), (31, 110, '卷二 朔京风云'),
+            (111, 220, '卷三 中原棋局'), (221, 340, '卷四 烬世新火')]
+    print("分卷          :")
+    for a, b, label in VOLS:
+        sub = [w for no, _, w in rows if a <= no <= b]
+        if sub:
+            print("  %-14s %3d 章  %7d 字  均 %4d 字" %
+                  (label, len(sub), sum(sub), sum(sub) // len(sub)))
+        else:
+            print("  %-14s   0 章（未开卷）" % label)
     print("-" * 58)
     print("完结目标      : %d 字（第 %d 章）" % (TARGET_TOTAL, END_CH))
     print("剩余额度      : %d 字 ÷ %d 章 = 均 %d 字/章" %
