@@ -28,7 +28,7 @@
 
 **作者简介（≤30 字）**：写乱世里不肯认命的人。
 
-**封面**：[A 版·城头](computer:///c:/pythonworkspace/wudai_novel/06_封面与人物图/封面_死囚_A_带字.jpg) / [B 版·大特写](computer:///c:/pythonworkspace/wudai_novel/06_封面与人物图/封面_死囚_B_带字.jpg)；上传用 [600×800 A](computer:///c:/pythonworkspace/wudai_novel/06_封面与人物图/番茄_600x800_A.jpg) / [600×800 B](computer:///c:/pythonworkspace/wudai_novel/06_封面与人物图/番茄_600x800_B.jpg)。旧“烬世/寒石生”版本作废。
+**封面**：[C 版·单人雪夜城头（当前推荐）](computer:///c:/pythonworkspace/wudai_novel/06_封面与人物图/封面_死囚_C_带字.jpg) / [B 版·双人特写（备用）](computer:///c:/pythonworkspace/wudai_novel/06_封面与人物图/封面_死囚_B_带字.jpg)；上传用 [600×800 C（推荐）](computer:///c:/pythonworkspace/wudai_novel/06_封面与人物图/番茄_600x800_C.jpg) / [600×800 B](computer:///c:/pythonworkspace/wudai_novel/06_封面与人物图/番茄_600x800_B.jpg)。C 版 2026-12-11 重新生成（单人主角、雪夜城头、火光军阵，男频争霸调性），书名文字由本地字体叠加，无水印；旧“烬世/寒石生”版本作废，README 曾引用的 A 版文件并不存在，已改为 C 版。
 
 > 先读 `AGENTS.md`：那里有完整的项目记忆、硬性规则、当前进度和恢复顺序。
 
