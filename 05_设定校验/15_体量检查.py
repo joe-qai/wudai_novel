@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""《死囚：从人市到开国》体量检查（100 万字完结闸）
+"""《账比命硬》体量检查（100 万字完结闸）
 
 口径：字数 = 纯正文非空白字符数（去章头标题行、去所有空白），与 verify_final.py 同口径。
 
@@ -91,7 +91,7 @@ def main():
     dev = (total - cur_target) / cur_target if cur_target else 0.0
 
     print("=" * 58)
-    print("《死囚：从人市到开国》体量检查")
+    print("《账比命硬》体量检查")
     print("=" * 58)
     print("正文目录      : %s" % body_dir)
     print("已写章数      : %d 章（第 %03d — 第 %03d 章）" % (n, n0, last))
