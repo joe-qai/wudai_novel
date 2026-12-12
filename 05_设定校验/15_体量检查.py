@@ -26,9 +26,9 @@ import sys
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 TARGET_TOTAL = 1_000_000   # 完结目标：100 万字（硬闸）
-END_CH = 340               # 完结章数
-BASELINE_CH = 111          # 已完成章数
-BASELINE_WORDS = 348_995   # 已完成字数（同口径实测；verify_final.py 报 348,984，差 11 字为章头行计法差异）
+END_CH = 345               # 完结章数
+BASELINE_CH = 117          # 已完成章数
+BASELINE_WORDS = 349588   # 已完成字数（同口径实测；verify_final.py 报 348,984，差 11 字为章头行计法差异）
 TOL = 0.03                 # 累计偏差容差 ±3%
 
 # 章号 → 文件名
@@ -101,8 +101,8 @@ def main():
     print("最短 / 最长   : %d / %d 字" % (min(words), max(words)))
     print("-" * 58)
     # 分卷统计（按章号区间，与 04_正文 的卷目录对应）
-    VOLS = [(1, 30, '卷一 寒石城'), (31, 110, '卷二 朔京风云'),
-            (111, 220, '卷三 中原棋局'), (221, 340, '卷四 烬世新火')]
+    VOLS = [(1, 30, '卷一 寒石城'), (31, 115, '卷二 朔京风云'),
+            (116, 225, '卷三 中原棋局'), (226, 345, '卷四 烬世新火')]
     print("分卷          :")
     for a, b, label in VOLS:
         sub = [w for no, _, w in rows if a <= no <= b]
@@ -115,7 +115,7 @@ def main():
     print("完结目标      : %d 字（第 %d 章）" % (TARGET_TOTAL, END_CH))
     print("剩余额度      : %d 字 ÷ %d 章 = 均 %d 字/章" %
           (remain_total, remain_ch, round(flat_avg)))
-    print("卷三末节点    : 第 220 章 → 目标 %d 字（%.2f 万）" %
+    print("卷三末节点    : 第 225 章 → 目标 %d 字（%.2f 万）" %
           (round(target_at(220)), target_at(220) / 10000.0))
     print("-" * 58)
     print("当前进度线    : 第 %d 章 → 目标 %d 字" % (last, round(cur_target)))

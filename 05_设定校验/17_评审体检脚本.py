@@ -164,15 +164,15 @@ def report(chaps):
 
     # 分卷与节奏
     print()
-    for a, b, label in [(1, 30, "卷一 寒石城"), (31, 110, "卷二 朔京风云"), (111, 112, "卷三 中原棋局")]:
+    for a, b, label in [(1, 30, "卷一 寒石城"), (31, 115, "卷二 朔京风云"), (116, 117, "卷三 中原棋局")]:
         v = [c["nonspace"] for c in chaps if a <= c["no"] <= b]
         p = sum(c["paras"] for c in chaps if a <= c["no"] <= b)
         d = sum(c["dlg"] for c in chaps if a <= c["no"] <= b)
         print("%-14s %3d-%3d 章%3d 总字%6d 均%5.0f 对白段%.0f%% 段均%.1f字" %
               (label, a, b, len(v), sum(v), sum(v) / len(v), d / p * 100, sum(v) / p))
     print("每 10 章均字:")
-    for a in range(1, 113, 10):
-        b = min(a + 9, 112)
+    for a in range(1, 118, 10):
+        b = min(a + 9, 117)
         v = [c["nonspace"] for c in chaps if a <= c["no"] <= b]
         print("  %3d-%3d  均%5.0f  %s" % (a, b, sum(v) / len(v), "#" * int(sum(v) / len(v) / 120)))
     print("=" * 62)
