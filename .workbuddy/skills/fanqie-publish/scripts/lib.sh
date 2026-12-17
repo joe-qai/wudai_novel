@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 番茄发布技能公共库 —— 被 fq.sh 等脚本 source，不单独执行。
 # 依赖：source 前需设置 SESSION（会话名）与 BROWSER（wb-agent-browser 技能目录）。
-# 账号/作品/路由均为《账比命硬》项目固定口径。
+# 账号/作品/路由均为《册上有名》（原《账比命硬》）项目固定口径。
 
 FQ_ACCOUNT="北窗无雪"
 FQ_BOOK_ID="7718329148204125208"
